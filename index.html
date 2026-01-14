@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrian Masuk Ruang Pameran</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-exhibition"></i>
+                    <span>EXPO<span class="logo-highlight">QUEUE</span></span>
+                </div>
+                <div class="header-info">
+                    <h1><i class="fas fa-ticket-alt"></i> SISTEM ANTRIAN RUANG PAMERAN</h1>
+                    <p class="subtitle">Pameran Teknologi dan Inovasi 2024</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="datetime">
+                    <div class="date" id="currentDate">Senin, 15 Januari 2024</div>
+                    <div class="time" id="currentTime">10:30:45</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="queue-display">
+                    <h2><i class="fas fa-users"></i> ANTRIAN SAAT INI</h2>
+                    <div class="current-queue">
+                        <div class="queue-call-text">SILAHKAN MENUJU KE:</div>
+                        <div class="queue-number" id="currentQueue">-</div>
+                        <div class="queue-operator" id="currentOperator">Menunggu panggilan...</div>
+                    </div>
+                    
+                    <div class="queue-history">
+                        <h3><i class="fas fa-history"></i> Riwayat Antrian</h3>
+                        <div class="history-list" id="historyList">
+                            <p class="empty-history">Belum ada riwayat antrian</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="control-panel">
+                    <h2><i class="fas fa-sliders-h"></i> PANEL KONTROL</h2>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-list-ol"></i> Atur Nomor Antrian</h3>
+                        <div class="queue-control">
+                            <button id="prevQueue" class="queue-btn"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                            <div class="queue-input">
+                                <label for="queueNumber">Nomor Antrian:</label>
+                                <input type="number" id="queueNumber" value="1" min="1" max="999">
+                            </div>
+                            <button id="nextQueue" class="queue-btn">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <h3><i class="fas fa-user-tie"></i> Pilih Operator Tujuan</h3>
+                        <div class="operator-grid" id="operatorGrid">
+                            <!-- Operator akan di-generate oleh JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <h3><i class="fas fa-bullhorn"></i> Panggil Antrian</h3>
+                        <div class="call-control">
+                            <button id="callQueue" class="call-btn">
+                                <i class="fas fa-bullhorn"></i> PANGGIL ANTRIAN
+                            </button>
+                            <div class="call-info">
+                                <p>Antrian yang akan dipanggil: <span id="toCallQueue">1</span></p>
+                                <p>Operator: <span id="toCallOperator">Operator 1</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <h3><i class="fas fa-volume-up"></i> Pengaturan Suara</h3>
+                        <div class="voice-control">
+                            <div class="volume-control">
+                                <label for="volumeSlider">Volume Suara:</label>
+                                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.7">
+                                <span id="volumeValue">70%</span>
+                            </div>
+                            <div class="voice-test">
+                                <button id="testVoice" class="test-btn">
+                                    <i class="fas fa-play-circle"></i> Uji Suara
+                                </button>
+                                <button id="stopVoice" class="stop-btn">
+                                    <i class="fas fa-stop-circle"></i> Hentikan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tambahan: Riwayat Pemanggilan di Panel Kontrol -->
+                    <div class="control-section">
+                        <h3><i class="fas fa-list-alt"></i> Riwayat Pemanggilan Terakhir</h3>
+                        <div class="recent-calls" id="recentCalls">
+                            <div class="call-item">
+                                <div class="call-number">-</div>
+                                <div class="call-operator">-</div>
+                                <div class="call-time">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="operator-status">
+            <h3><i class="fas fa-user-check"></i> STATUS OPERATOR</h3>
+            <div class="status-grid" id="statusGrid">
+                <!-- Status operator akan di-generate oleh JavaScript -->
+            </div>
+        </div>
+
+        <footer>
+            <p>Sistem Antrian Digital Ruang Pameran &copy; 2024</p>
+            <p class="info-text">Total antrian dipanggil: <span id="totalCalled">0</span> | Antrian aktif: <span id="activeQueue">0</span> | <span id="lastCallInfo">Belum ada panggilan</span></p>
+        </footer>
+    </div>
+
+    <!-- Elemen untuk audio -->
+    <audio id="callSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+    <audio id="airportSound" src="https://assets.mixkit.co/sfx/preview/mixkit-airport-announcement-237.mp3"></audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
